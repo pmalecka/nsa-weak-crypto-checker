@@ -1,4 +1,8 @@
-# check_weak_p256_chain_certs
+# nsa-weak-crypto-checker
+
+Checks whether your encryption is on the NSA's weak list. It rates the certificates and TLS key exchange of your servers, and your local certificate files, against the algorithms the NSA flagged after AI researchers at Anthropic and OpenAI found weaknesses in "some of the cryptography that protects the internet". It also shows where post-quantum algorithms are already in use.
+
+Inspired by the original [jy92357/check_weak_p256_chain_certs](https://github.com/jy92357/check_weak_p256_chain_certs), which checks certificate chains for P-256 CA keys. This version rates every key against the NSA's list, covers local certificate files and TLS key exchange, and says what to do about each finding.
 
 This tool is informational only, for screening and educational purposes. It looks for public keys and TLS key exchange settings that may be exposed to the cryptographic weaknesses disclosed in December 2026. No warranties implied or expressed. Usage is 100% your responsibility.
 
@@ -132,7 +136,7 @@ The exit status follows the final result, so the script can be used in other scr
 
 Checking a website (with OpenSSL 4.1):
 ```
-me@somePC:~/code/check_weak_p256_chain_certs$ ./checker.sh gmail.com
+me@somePC:~/code/nsa-weak-crypto-checker$ ./checker.sh gmail.com
 Checking host: gmail.com
 
 Certificate 1
@@ -235,7 +239,7 @@ NOTE: Only the certificates the server sent are checked, not the complete trust 
 
 Checking a local file that holds a CA certificate and a public key:
 ```
-me@somePC:~/code/check_weak_p256_chain_certs$ ./checker.sh private-ca.pem
+me@somePC:~/code/nsa-weak-crypto-checker$ ./checker.sh private-ca.pem
 Checking file: private-ca.pem
 
 Certificate 1
